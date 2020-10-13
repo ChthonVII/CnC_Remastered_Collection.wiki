@@ -30,7 +30,7 @@ Install Windows 8.1 SDK (You can uncheck other components besides the SDK itself
 
      `regsvr32 %SystemRoot%\SysWOW64\msxml3.dll`
 
-* You retargeted VC++ 2019 and Windows 10 SDK, even though I told you not too, and now you've got a compile error.
+* You retargeted to VC++ 2019 and Windows 10 SDK, even though I told you not too, and now you've got a compile error.
      * The proper solution is to change back to VC++ 2017 and Windows 8.1 SDK.
      * If you insist on retargeting, defining WINDOWS_IGNORE_PACKING_MISMATCH in the preprocessor definitions should make things work.
      * Some guides suggest instead change the struct member alignment to "default." **Do not do this**; it will cause crash bugs.
