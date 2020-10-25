@@ -22,7 +22,9 @@ The features chart lists the features and describes what they do. The settings c
 | TS/RA2-style Wall Building | 1.3 | 1.4 | Automatically builds wall pieces in the intervening spaces when a wall piece is constructed in line with a nearby piece of the same type. Hold [Ctrl] when placing a wall piece to disable this behavior. (Note: This feature is not compatible with LAN multiplayer. A total rework of this feature is planned to fix it.) |
 | Configurable Silo/Refinery Capacity | - | 1.4 | Increases (or decreases) the amount of ore silos and refineries can hold. |
 
+
 ## Settings Chart
+The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian_Dawn\CFEPatchRedux\CFEPATCHREDUX.INI". The settings file for Red Alert is "My Documents\CnCRemastered\Mods\Red_Alert\CFEPatchRedux\CFEPATCHREDUX_RA.INI". The settings file will be created when you run the mod for the first time.
 | Setting Name | Feature Affected | Which Game? | Legal Values | Default Value | Effect |
 | --- | --- | --- | --- | --- | --- |
 | ASTAR_PATHING | A* Pathing | both | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
