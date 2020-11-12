@@ -12,7 +12,7 @@ The features chart lists the features and describes what they do. The settings c
 | Harvester Optimization | 1.3 | 1.4 | Harvesters will select the nearest refinery, while pretending that the distance to each refinery is increased for each other harvester already bound for that refinery. Results in good load balancing, but without harvesters driving to very distant refineries. See the Settings Chart for further details. (If both Harvester Load Balancing and Harvester Optimization are enabled, Harvester Load Balancing will be automatically disabled. Harvester Optimization is strongly recommended as the superior choice.) |
 | Harvester Self-Repair | 1.3 | - | Harvesters will slowly regain hp up to 50%. (This is already a vanilla RA feature.) |
 | Disable Commando Airstrikes | 1.3 | - | Prevents the computer from using airstrikes until the player has a base. |
-| Commando/Tanya Guard | 1.3 | 1.4 | Commandos/Tanya will attack things while in guard mode. |
+| Commando/Tanya Guard | 1.3 | 1.4 | Commandos/Tanya will attack infantry while in guard mode. |
 | Safe Sabotage | 1.3 | 1.4 | Buildings destroyed with C4 never spawn surviving infantry. |
 | Instant Capture | - | 1.4 | Engineers always capture buildings, regardless of the building's health. (This is already vanilla TD behavior.)  |
 | Attack-Move | 1.3 | 1.4 | Use [Shift]+Click to issue an attack-move order. Units will move to the destination while stopping to fight foes encountered along their path. Aircraft will return to base after running out of ammo or reaching the destination. Boats (except the normal submarine) will attack briefly, then resume movement. Surface boats will not alter course to chase their targets. (Attack-move code was entirely rewritten in v1.4.) |
