@@ -30,7 +30,7 @@ The features chart lists the features and describes what they do. The settings c
 ## Settings Chart
 The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian_Dawn\CFEPatchRedux\CFEPATCHREDUX.INI". The settings file for Red Alert is "My Documents\CnCRemastered\Mods\Red_Alert\CFEPatchRedux\CFEPATCHREDUX_RA.INI". The settings file will be created when you run the mod for the first time.
 | Setting Name | Feature Affected | Which Game? | Legal Values | Default Value | Effect |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --------- |
 | ASTAR_PATHING | A* Pathing | both | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | INFANTRY_TIBERIUM_ AVERSION | Infantry Tiberium Aversion | TD | non-negative integers | 2 | The number of extra cell units infantry will walk to avoid avoid one cell of tiberium. (Set to 0 to disable Infantry Tiberium Aversion.) No effect if ASTAR_PATHING == 0. |
 | OOM_REPAIR | Suspend Building Repairs | both | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
