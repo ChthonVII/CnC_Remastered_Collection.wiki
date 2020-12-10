@@ -10,15 +10,18 @@ Units and defensive structures gain XP whenever they damage an enemy by shooting
 
 # General Bonuses
 The following bonuses are common to all units and defensive structures, unless otherwise specified.
-* +10% firepower per rank, up to a total of +30%.
-* +10% faster rate of fire per rank, up to +30%.\*
+* +5% firepower per rank, up to a total of +15%.
+* +5% faster rate of fire per rank, up to +15%.
 * -10% less damage taken per rank, up to a total of -30%.
 * +10% faster movement speed per rank, up to a total of +30%. (Obviously does not apply to defensive structures.)
 * Infantry auto-scatter from threats at rank 1 and above.
 * Self-healing up to 50% HP at rank 2 and above. (Units that already had self-healing up to 50% (Mammoth Tanks, etc.) instead get self-healing up to 100% HP.)
 * Defensive structures get self-healing up to 100% HP at rank 3.
 
-\* This functions differently than the house bonus for France in RA. The house bonus is a 10% reduction in time per shot, while this is a true bonus to shots per unit time.
+A few details about these bonuses:
+* The rate of fire bonus functions differently than the house bonus for France in RA. This is a true modifier to shots per unit time, while the France house bonus is a 10% reduction in time per shot.
+* The firepower and rate of fire bonuses interact multiplicatively, resulting in an overall bonus to damage per second of 10.25% at rank1, 21% at rank 2, and 32.25% at rank 3.
+* The rate of self-healing is based on a unit's max HP so that every unit takes the same amount of time to heal the same percentage of its health.
 
 # Special Bonuses
 Each type of unit or defensive structure also receives a special veterancy bonus. Special bonuses are received upon reaching rank 3, unless otherwise specified.
@@ -59,7 +62,7 @@ Each type of unit or defensive structure also receives a special veterancy bonus
 * Harvester:
      * additional -30% damage taken (overall total is -60%)
      * self-heal rate doubled
-     * (Yes, harvesters can gain veterancy XP by squishing infantry.)
+     * (Yes, a harvester could conceivably attain rank 3 if it squished a lot of infantry.)
 * Artillery -- range increased by +1 cell
 * SSM:
      * rate of fire bonus also affects reload time (all ranks)
