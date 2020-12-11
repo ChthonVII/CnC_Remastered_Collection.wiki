@@ -5,7 +5,7 @@ The original games worked in a peer-to-peer fashion with each peer simulating th
 
 The pseudo-random number generators were synced up during the initial load sequence, so all "random" events came out the same way on every peer. If two players launched a match and then just sat there and watched the tiberium grow, the same "random" tiberium growth would happen on both PCs and the match would stay in sync without any communication between peers.
 
-When a player entered input that would change the game world, that input would be digested into a message like "Player W wants unit X to commence a move to position Y on Frame Z" encapsulated into an EventClass object and placed into the multiplayer communications queue. The contents of the queue would be sent to every peer, and then all peers would execute events from the queue on the same frame, thus staying in sync.
+When a player entered input that would change the game world, that input would be digested into a message like "Player W wants unit X to commence a move to position Y on Frame Z," encapsulated into an EventClass object, and placed into the multiplayer communications queue. The contents of the queue would be sent to every peer, and then all peers would execute events from the queue on the same frame, thus staying in sync.
 
 A key part of all of this was a global variable named PlayerPtr, which was a pointer to the HouseClass object belonging to the local player, which enabled the game to distinguish "me" and "not me." Checks against PlayerPtr, or calls to functions that perform checks against PlayerPtr, appear in conditionals in thousands of places throughout the code. Once set, PlayerPtr never changed.
 
