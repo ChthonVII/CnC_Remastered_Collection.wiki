@@ -42,7 +42,7 @@ Second, the DLL on the server is handling _everything_. How does it do that? In 
      * All the schizophrenic PlayerPtr swapping is handled for you, so you don't have to worry about it.
      * It keeps the frame delay between input and action consistent with other commands that do go through the queue.
 
-# Doing Testing for LAN Multiplayer
+# Testing Your Mod for LAN Multiplayer
 Making a second Steam account and buying a second copy of the game is quite a bit of hassle and expense just to be able to test your work. So many people don't do it. I avoided it for a long time and asked noddynod443 for a _LOT_ of help. Fortunately, there is a free, relatively easy alternative -- [Goldberg Emulator](https://mr_goldberg.gitlab.io/goldberg_emulator/). To test your mod in LAN multiplayer with only one Steam account, do the following on _BOTH_ computers:
 * Install C&C Remastered via Steam normally.
 * Open the installation directory and rename steam_api.dll and steam_api64.dll so you can switch back to them when you're done testing.
