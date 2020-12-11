@@ -47,8 +47,8 @@ Making a second Steam account and buying a second copy of the game is quite a bi
 * Install C&C Remastered via Steam normally.
 * Open the installation directory and rename steam_api.dll and steam_api64.dll so you can switch back to them when you're done testing.
 * Copy the Goldberg Emulator versions of steam_api.dll and steam_api64.dll into the installation directory.
-* If you don't want your name to be "Goldberg," look in C:\\Users\\<your user directory>\\Goldberg SteamEmu Saves\\settings\\account_name.txt and change the name.
-* If this PC has a firewall, make sure inbound traffic on port 47584 is allowed. (You can change the port in C:\\Users\\<your user directory>\\Goldberg SteamEmu Saves\\settings\\listen_port.txt .)
+* If you don't want your name to be "Goldberg," look in C:\\Users\\\<your user directory\>\\Goldberg SteamEmu Saves\\settings\\account_name.txt and change the name.
+* If this PC has a firewall, make sure inbound traffic on port 47584 is allowed. (You can change the port in C:\\Users\\\<your user directory\>\\Goldberg SteamEmu Saves\\settings\\listen_port.txt .)
 * It should now be possible to play a LAN game between both computers.
 * Remember to activate your mod. 
 * Do your testing.
