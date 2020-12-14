@@ -49,7 +49,7 @@ Making a second Steam account and buying a second copy of the game is quite a bi
 * Open the installation directory and rename steam_api.dll and steam_api64.dll so you can switch back to them when you're done testing.
 * Copy the Goldberg Emulator versions of steam_api.dll and steam_api64.dll into the installation directory.
 * Optional configuration of Goldberg emulator:
-     *If you don't want your name to be "Goldberg," look in C:\\Users\\\<your user directory\>\\Goldberg SteamEmu Saves\\settings\\account_name.txt and change the name.
+     * If you don't want your name to be "Goldberg," look in C:\\Users\\\<your user directory\>\\Goldberg SteamEmu Saves\\settings\\account_name.txt and change the name.
      * If you want access to your savegames, symlink C:\\Users\\\<your user directory\>\\Goldberg SteamEmu Saves\\1213210\\remote\\ against the corresponding subdirectory in your Steam userdata directory.
      * If you want access to your unlocked audio tracks, change C:\\Users\\\<your user directory\>\\Goldberg SteamEmu Saves\\settings\\user_steam_id.txt to your real Steam ID. (C&C Remastered does its registry entries per Steam ID, and it used some sort of hash to mark audio tracks unlocked, so you can't simply copy the values across.)
 * If this PC has a firewall, make sure inbound traffic on port 47584 is allowed. (You can change the port in C:\\Users\\\<your user directory\>\\Goldberg SteamEmu Saves\\settings\\listen_port.txt .)
