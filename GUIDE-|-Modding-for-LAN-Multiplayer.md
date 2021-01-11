@@ -31,7 +31,9 @@ Second, the DLL on the server is handling _everything_. How does it do that? In 
     * Btw, in case you were curious about why units have both TechnoClass.House and TechnoClass.Owner(), here's the answer: TechnoClass.House is a pointer to a HouseClass, so it's of the same type as PlayerPtr and can be used as a replacement. TechnoClass.Owner() returns TechnoClass.House->Class->House, which is a HousesType, which is a char (i.e., a 1-byte int) containing a _house number_.
 * If you want to display something that's only visible for certain players:
      * Call DLL_Draw_Intercept() directly. (needs extern)
+     * DLL_Draw_Intercept() needs an ObjectClass object to do its job. Apparently, the GlyphX client cares about what kind of object you give it. So far as I am aware, TechnoClass and its descendants can be used for arbitrary drawing. However, there's no requirement that what you're drawing is related to or positioned near the object you're using. You just need to make sure the object exists.
      * Modify DLL_Draw_Intercept() to set new_object.VisibleFlags appropriately. To construct the flags, left shift 1 by the player number (House->Class->House) of who you want it to be visible for. For more than one player, repeat and OR together. You can also just use House.Get_Allies() if you want something visible for a house and its allies.
+     * The GlyphX client will crash if you give it too many shapes to draw. "Too many" is probably on the order of a few hundred.
      * Don't forget to make an alternative code block for the legacy renderer. This is much easier since PlayerPtr always means "the human player" in single-player games, so you can use it in conditionals.
 * If you want to play a sound that's only audible for certain players:
      * Call On_Sound_Effect() directly so you can set the player_ptr parameter correctly. (You'll need to to make a class-free wrapper function so you can extern it.)
@@ -51,9 +53,9 @@ Making a second Steam account and buying a second copy of the game is quite a bi
 * Optional configuration of Goldberg emulator:
      * If you don't want your name to be "Goldberg," look in C:\\Users\\\<your user directory\>\\Goldberg SteamEmu Saves\\settings\\account_name.txt and change the name.
      * If you want access to your savegames, symlink C:\\Users\\\<your user directory\>\\Goldberg SteamEmu Saves\\1213210\\remote\\ against the corresponding subdirectory in your Steam userdata directory.
-     * If you want access to your unlocked audio tracks, change C:\\Users\\\<your user directory\>\\Goldberg SteamEmu Saves\\settings\\user_steam_id.txt to your real Steam ID. (C&C Remastered does its registry entries per Steam ID, and it used some sort of hash to mark audio tracks unlocked, so you can't simply copy the values across.)
-* If this PC has a firewall, make sure inbound traffic on port 47584 is allowed. (You can change the port in C:\\Users\\\<your user directory\>\\Goldberg SteamEmu Saves\\settings\\listen_port.txt .)
-* It should now be possible to play a LAN game between both computers.
+     * If you want access to your unlocked audio tracks, change C:\\Users\\\<your user directory\>\\Goldberg SteamEmu Saves\\settings\\user_steam_id.txt to your real Steam ID. (C&C Remastered does its registry entries per Steam ID, and it uses some sort of hash to mark audio tracks unlocked, so you can't simply copy the values across.)
+* If this PC has a firewall, make sure inbound traffic on ports 47584-86, TCP and UDP, is allowed (in addition to the ports the game ordinarily needs). (You can change the port in C:\\Users\\\<your user directory\>\\Goldberg SteamEmu Saves\\settings\\listen_port.txt. Open the port specified in that file, plus the two above that.)
+* It should now be possible to play a LAN game between both computers. (It's also possible to connect a PC with the original Steam DLLs with a PC with the Goldberg DLLs. However, the Goldberg PC won't be able to resolve the Steam player's name, and so will label them "Unknown Player.")
 * Remember to activate your mod. 
 * Do your testing.
 * Swap the DLLs back.
