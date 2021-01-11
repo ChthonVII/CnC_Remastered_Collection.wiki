@@ -33,7 +33,7 @@ Second, the DLL on the server is handling _everything_. How does it do that? In 
      * Call DLL_Draw_Intercept() directly. (needs extern)
      * DLL_Draw_Intercept() needs an ObjectClass object to do its job. Apparently, the GlyphX client cares about what kind of object you give it. So far as I am aware, TechnoClass and its descendants can be used for arbitrary drawing. However, there's no requirement that what you're drawing is related to or positioned near the object you're using. You just need to make sure the object exists.
      * Modify DLL_Draw_Intercept() to set new_object.VisibleFlags appropriately. To construct the flags, left shift 1 by the player number (House->Class->House) of who you want it to be visible for. For more than one player, repeat and OR together. You can also just use House.Get_Allies() if you want something visible for a house and its allies.
-     * The GlyphX client will crash if you give it too many shapes to draw. "Too many" is probably on the order of a few hundred.
+     * The GlyphX client will crash if you give it too many shapes to draw. "Too many" is probably on the order of a few hundred extra shapes beyond what the game would normally draw for a large mission.
      * Don't forget to make an alternative code block for the legacy renderer. This is much easier since PlayerPtr always means "the human player" in single-player games, so you can use it in conditionals.
 * If you want to play a sound that's only audible for certain players:
      * Call On_Sound_Effect() directly so you can set the player_ptr parameter correctly. (You'll need to to make a class-free wrapper function so you can extern it.)
