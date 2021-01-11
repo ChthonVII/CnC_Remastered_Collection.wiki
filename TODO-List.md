@@ -20,6 +20,7 @@ Features or improvements I hope to include, or I'm at least semi-seriously consi
 * skim more QOL mod for ideas worth borrowing
 * skim official github repo issues and pull requests for issues in need of attention
 * investigate if 8-players and/or bigger maps is feasible for TD
+* mine layer attack-move ("diarrhea mode")
 
 Done:
 * Revise license to include attribution provisions
