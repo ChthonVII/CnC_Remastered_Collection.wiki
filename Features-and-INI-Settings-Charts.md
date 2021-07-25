@@ -71,8 +71,8 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | SMARTER_REPAIRBAY | Smarter Repair Bay | both | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | SMARTER_MAMMOTHS | Smarter Mammoths | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | BETTER_TIB_GROWTH | Better Tiberium/Ore Growth | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
-| TREE_VISCEROID_SPAWN_MODE | Better Tiberium/Ore Growth | TD | 0, 1, or 2 | 1 | 0 = Disable; 1 = only spawn visceroids from "frustrated" tiberium trees in MP; 2 = spawn visceroids from "frustrated" tiberium trees in MP or SP |
-| TREE_VISCEROID_SPAWN_OVERRIDE | Better Tiberium/Ore Growth | TD | 0 or 1 | 0 | 0 = Do not spawn visceroids from "frustrated" tiberium trees in MP if the visceroids toggle in the game lobby is disabled; 1 = Ignore the toggle in the game lobby and spawn visceroids regardless. |
+| TREE_VISCEROID_ SPAWN_MODE | Better Tiberium/Ore Growth | TD | 0, 1, or 2 | 1 | 0 = Disable; 1 = only spawn visceroids from "frustrated" tiberium trees in MP; 2 = spawn visceroids from "frustrated" tiberium trees in MP or SP |
+| TREE_VISCEROID_ SPAWN_OVERRIDE | Better Tiberium/Ore Growth | TD | 0 or 1 | 0 | 0 = Do not spawn visceroids from "frustrated" tiberium trees in MP if the visceroids toggle in the game lobby is disabled; 1 = Ignore the toggle in the game lobby and spawn visceroids regardless. |
 | BETTER_ORE_GROWTH | Better Tiberium/Ore Growth | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | TIB_GROWTH_SCALE | Tiberium/Ore Growth Scale | TD | positive integers | 1 | Multiplier applied to tiberium growth rate. The default is 1, which is the same as vanilla TD. (If BETTER_TIB_GROWTH == 0, then TIB_GROWTH_SCALE multiplies with the multiplayer growth scale setting; if BETTER_TIB_GROWTH == 1, then the larger of TIB_GROWTH_SCALE or the multiplayer growth scale setting is used.) |
 | ORE_GROWTH_SCALE | Tiberium/Ore Growth Scale | RA | positive integers | 1 | Multiplier applied to ore growth rate. The default is 1, which is the same as vanilla RA. (If BETTER_ORE_GROWTH == 0, then ORE_GROWTH_SCALE multiplies with the multiplayer growth scale setting; if BETTER_ORE_GROWTH == 1, then the larger of ORE_GROWTH_SCALE or the multiplayer growth scale setting is used.) |
@@ -115,5 +115,5 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | ROCKEYGUY_HP_OVERRIDE | TD Balance Patch | TD | positive integers | 35 | Override rocket guy max HP to this value. No effect if DO_OVERRIDE_ROCKEYGUY_HP == 0. |
 | DO_OVERRIDE_ ROCKEYGUY_COST | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | ROCKEYGUY_COST_OVERRIDE | TD Balance Patch | TD | positive integers | 250 | Override rocket guy cost to this value. No effect if DO_OVERRIDE_ROCKEYGUY_COST == 0. |
-| APPLY_BALANCE_TO_SINGLE_PLAYER | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
-| MULTIPLAYER_UNITS_IN_SINGLE_PLAYER | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| APPLY_BALANCE_ TO_SINGLE_PLAYER | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| MULTIPLAYER_UNITS_ IN_SINGLE_PLAYER | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
