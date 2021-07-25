@@ -114,6 +114,6 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | DO_OVERRIDE_ ROCKEYGUY_HP | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | ROCKEYGUY_HP_OVERRIDE | TD Balance Patch | TD | positive integers | 35 | Override rocket guy max HP to this value. No effect if DO_OVERRIDE_ROCKEYGUY_HP == 0. |
 | DO_OVERRIDE_ ROCKEYGUY_COST | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
-| ROCKEYGUY_COST_OVERRIDE | TD Balance Patch | TD | positive integers | 250 | Override rocket guy cost to this value. No effect if DO_OVERRIDE_ROCKEYGUY_COST == 0. |
+| ROCKEYGUY_ COST_OVERRIDE | TD Balance Patch | TD | positive integers | 250 | Override rocket guy cost to this value. No effect if DO_OVERRIDE_ROCKEYGUY_COST == 0. |
 | APPLY_BALANCE_ TO_SINGLE_PLAYER | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | MULTIPLAYER_UNITS_ IN_SINGLE_PLAYER | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
