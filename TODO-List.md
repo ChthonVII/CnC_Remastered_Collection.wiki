@@ -12,7 +12,7 @@ Features or improvements I hope to include, or I'm at least semi-seriously consi
 * skim workshop for mods with ideas worth borrowing
 * skim more QOL mod for ideas worth borrowing
 * skim official github repo issues and pull requests for issues in need of attention (ongoing)
-* skim vanilla-conquer commits for vanilla bugfixes
+* skim vanilla-conquer commits for vanilla bugfixes (ongoing)
 
 Done:
 * Revise license to include attribution provisions
