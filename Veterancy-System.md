@@ -80,7 +80,7 @@ Each type of unit or defensive structure also receives a special veterancy bonus
 
 ### Special Bonuses for Defensive Structures (TD)
 * Guard Tower -- range increased by +1 cell
-* Advanced Guard Tower -- rbecomes a "quad shooter" (fires two volleys of two shots each in rapid succession)
+* Advanced Guard Tower -- becomes a "quad shooter" (fires two volleys of two shots each in rapid succession)
 * Turret -- becomes a "two shooter" (fires two shots in rapid succession)
 * Obelisk -- range increased by +1 cell
 * SAM Site -- becomes a "quad shooter" (actually, fires 2x the number of shots configured in the "Smarter SAMs" feature in volleys of four.)
