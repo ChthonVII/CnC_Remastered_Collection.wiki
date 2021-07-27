@@ -85,7 +85,7 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | SMARTER_CHRONO | Smarter Chrono | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | TIMEQUAKE_FIX | Chrono Disaster Overhaul | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | USE_SHARED_ CHRONO_ODDS | Chrono Disaster Overhaul | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
-| SHARED_CHRONO_ODDS | Chrono Disaster Overhaul | RA | non-negative integers | 20 | Overall odds of a chrono disaster occurring. No effect if TIMEQUAKE_FIX == 0 or USE_SHARED_CHRONO_ODDS == 0. |
+| SHARED_CHRONO_ODDS | Chrono Disaster Overhaul | RA | non-negative integers | 20 | Overall odds of a chrono disaster occurring (percent chance). No effect if TIMEQUAKE_FIX == 0 or USE_SHARED_CHRONO_ODDS == 0. |
 | USE_SHARED_ CHRONO_ODDS | Chrono Disaster Overhaul | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | MIG_AMMO_FUDGE | MIG Ammo Fudge | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | NUKE_TANK | Nuke Tank | TD | 0 or 1 | 0 | 0 = Disable; 1 = Enable |
