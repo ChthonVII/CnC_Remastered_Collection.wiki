@@ -86,7 +86,7 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | TIMEQUAKE_FIX | Chrono Disaster Overhaul | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | USE_SHARED_ CHRONO_ODDS | Chrono Disaster Overhaul | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | SHARED_CHRONO_ODDS | Chrono Disaster Overhaul | RA | non-negative integers | 20 | Overall odds of a chrono disaster occurring (percent chance). No effect if TIMEQUAKE_FIX == 0 or USE_SHARED_CHRONO_ODDS == 0. |
-| USE_SHARED_ CHRONO_ODDS | Chrono Disaster Overhaul | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| CUMULATIVE_ TIMELINE_DAMAGE | Chrono Disaster Overhaul | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | MIG_AMMO_FUDGE | MIG Ammo Fudge | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | NUKE_TANK | Nuke Tank | TD | 0 or 1 | 0 | 0 = Disable; 1 = Enable |
 | BUILDING_GAP | Configurable Build Distance | TD | integers 1 through 10 | 2 | Maximum allowable distance (in cell units) between adjacent buildings. 1 means no gap allowed. 2 means a gap of one cell is allowed. And so on. The default is 2, which brings RA-like behavior to TD. |
