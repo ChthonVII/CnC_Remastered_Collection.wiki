@@ -39,6 +39,7 @@ Each type of unit or defensive structure also receives a special veterancy bonus
 * Chem Soldier:
      * friendly-fire damage to allies is reduced by 90%, unless specifically targeting that ally.
      * death explosion damage reduced by 30% per rank, up to a total of 90%.
+     * If DO_CHEM_GUY_BUFF==1, then chance to spawn visceroids from slain infantry of 10% plus 5% per rank. 
 * Engineer -- no bonus (Engineers can't deal damage.)
 * Commando -- gains stealth
 
