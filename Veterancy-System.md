@@ -6,12 +6,12 @@ Since the veterancy system has too many details to fit compactly into the readme
 3. XP points need to be awarded equitably. The "final blow gets all the XP" system from TibSun, etc. had a lot of awkward consequences that ranged from annoying to borderline exploits.
 
 # XP Gain and Ranks
-Units and defensive structures gain XP whenever they damage an enemy by shooting at them, squishing them, or bombing them with C4. The amount of XP gained is equal to the damaged enemy's cost multiplied by the percentage of its max HP that it lost. (Exceptions: Since fighting a visceroid is supposed to be a harrowing experience, they award XP as if they had a cost of 5000. Similarly, there is a 50% XP bonus while under the effects of a Chronosphere or Iron Curtain.) A unit or defensive structure is promoted to rank 1 upon attaining XP equal to its cost, to rank 2 upon attaining XP equal to to 3x its cost, and to rank 3 upon attaining XP equal to 6x its cost.
+Units and defensive structures gain XP whenever they damage an enemy by shooting at them, squishing them, bombing them with C4, or killing them by killing the transport unit containing them. The amount of XP gained is equal to the damaged enemy's cost multiplied by the percentage of its max HP that it lost. (Exceptions: Since fighting a visceroid is supposed to be a harrowing experience, they award XP as if they had a cost of 5000. Similarly, there is a 50% XP bonus while under the effects of a Chronosphere or Iron Curtain.) A unit or defensive structure is promoted to rank 1 upon attaining XP equal to its cost, to rank 2 upon attaining XP equal to to 3x its cost, and to rank 3 upon attaining XP equal to 6x its cost.
 
 # General Bonuses
 The following bonuses are common to all units and defensive structures, unless otherwise specified.
 * +5% firepower per rank, up to a total of +15%.
-* +5% faster rate of fire per rank, up to +15%.
+* +5% faster rate of fire per rank, up a total of to +15%.
 * -10% less damage taken per rank, up to a total of -30%.
 * +10% faster movement speed per rank, up to a total of +30%. (Obviously does not apply to defensive structures. Also does not apply to fixed-wing aircraft (since it messes up their landing logic).)
 * Infantry auto-scatter from threats at rank 1 and above.
