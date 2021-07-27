@@ -69,6 +69,7 @@ Each type of unit or defensive structure also receives a special veterancy bonus
      * rate of fire bonus also affects reload time (all ranks)
      * reload time reduced by 1/3 (rank 3, multiplicative with effect from rate of fire bonus)
 * Attack Cycle -- fires high explosive missiles when targeting infantry (more effective against infantry)
+* MCV -- no bonus
 
 ### Special Bonuses for Aircraft (TD)
 * Orca:
@@ -77,6 +78,7 @@ Each type of unit or defensive structure also receives a special veterancy bonus
 * Apache:
      * reloads twice as fast
      * repairs for free while docked at helipad (repairs at half the speed of repair bay)
+* Chinook -- no bonus.
 
 ### Special Bonuses for Defensive Structures (TD)
 * Guard Tower -- range increased by +1 cell
@@ -123,6 +125,7 @@ Each type of unit or defensive structure also receives a special veterancy bonus
 * Chronotank -- additional -20% damage taken (overall total is -50%)
 * Tesla Tank -- chain lightning (attack chains to a second target near the first target; secondary range is 2/3 original range).
 * Phase Transport -- on-board medic (heals passengers over time)
+* MCV/Radar Jammer/Mobile Gap Generator/MAD Tank/Demo Truck -- no bonus.
 
 ### Special Bonuses for Vessels (RA)
 * Submarine -- becomes a "two shooter" (fires two shots in rapid succession).
@@ -130,6 +133,7 @@ Each type of unit or defensive structure also receives a special veterancy bonus
 * Gunboat -- becomes a "two shooter" (fires two shots in rapid succession).
 * Destroyer -- built-in short-range sonar (activates automatically every 30 sec.).
 * Cruiser -- becomes a "quad shooter" (fires two volleys of two shots each in rapid succession).
+* Transport -- no bonus.
 
 ### Special Bonuses for Aircraft (RA)
 * Longbow:
@@ -148,6 +152,7 @@ Each type of unit or defensive structure also receives a special veterancy bonus
      * armor-piercing ammo (deals more damage to armored targets).
      * repairs for free while docked at airstrip (repairs at half the speed of repair bay).
      * (extra strong bonuses are compensation for no move speed bonus.)
+* Chinook -- no bonus.
 
 ### Special Bonuses for Defensive Structures (RA)
 * Pillbox -- range increased by +1 cell
