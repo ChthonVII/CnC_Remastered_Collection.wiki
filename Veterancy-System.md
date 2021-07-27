@@ -95,12 +95,12 @@ Each type of unit or defensive structure also receives a special veterancy bonus
 * Flamethrower:
      * friendly-fire damage to allies is reduced by 90%, unless specifically targeting that ally.
      * death explosion damage reduced by 30% per rank, up to a total of 90%.
-* Engineer -- no bonus (Engineers can't deal damage.)
 * Medic -- heal thyself! (gains self-healing up to 100% HP and uses healing skill on itself if damaged, and idle, and has no other target to heal)
 * Tanya -- gains stealth and self-healing up to 100% HP.
 * Dog -- leader of the pack (aggro other nearby dogs to its target if they don't have a target already).
 * Shock Trooper -- chain lightning (attack chains to a second target near the first target; secondary range is 2/3 original range).
 * Mechanic -- gives veterancy XP to healed vehicle. (XP amount depends on amount of HP healed, decreases the closer the vehicle is to leveling up; Mechanic cannot cause level up.)
+* Engineer/Spy/Thief/General -- no bonus.
 
 ### Special Bonuses for Ground Vehicles (RA)
 * Mammoth Tank:
