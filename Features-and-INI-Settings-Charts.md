@@ -37,6 +37,11 @@ The features chart lists the features and describes what they do. The settings c
 | MIG Ammo Fudge | - | 1.7 | Gives certain planes 1 extra ammo to preserve original unit balance that depended on now-fixed buggy behavior. (Version 1.7 fixes a vanilla bug that caused fixed-wing aircraft with the two-shooter property and an odd max ammo value to fire an extra shot after expending their ammo.) |
 | TD Balance Patch | 1.7 | - | Balance patch based on CnCNet's Community Balance Patch, contains numerous options: (1) Override for APC never requiring repair bay, despite "modern balance" toggle. (2) Override war factory HP. (3) Override stealth tank price. (4) Override arty turn rate. (5) Make MLRS require radar instead of comm center. (6) Override MLRS HP. (7) Make MLRS buildable for GDI only. (8) Override for MCV/conyard sight range. (9) Override rocket guy HP. (10) Override rocket guy cost. (11) Chem guy buff -- makes biolab buildable and moves req there, chance to create visceroid when killing infantry (increases with veterancy), both chem guy and visceroid 90% resistance to chem spray attack). (12) Apply balance settings to SP too. (13) Enable MP units in SP. |
 | Nuke Tank | 1.7 | - | Enables the Nuke Tank from the example mod. (Disabled by default because it is very, very imbalanced.) |
+| Q-Move Overhaul | 1.8 | 1.8 | Significant enhancements to RA's Q-move system, also ported to TD. See [here](https://github.com/ChthonVII/CnC_Remastered_Collection/wiki/Q-Move-Overhaul) for full details. |
+| Tiberium/Ore Index Bugfix | 1.8 | 1.8 | Enables fixes for a cluster of vanilla bugs concerning inconsistency over whether tiberium/ore level is 0-indexed or 1-indexed, which manifests as harvesters sometimes scooping but not gaining bails of tiberium/ore and TD almost never using the art assets for the smallest level of tiberium. This bugfix is made optional because it impacts in-game economics. |
+| Gem Overload Fix | - | 1.8 | Enables better behavior when an ore truck harvests a scoop of gems when it doesn't have enough space to hold all 4 resulting bails. Rather than the excess gem bails simply vanishing, the ore truck dumps enough ore back into the cell to make room for the gems. |
+| MP Preplaced Unit Order Mode | 1.8 | - | Controls behavior of preplaced (usually neutral) units on multiplayer maps. Options are to use the Remastered behavior (aircraft follow orders in the map file; everything else does Enter_Idle_Mode(), which results in "guard area" at the only playable AI intelligence level), to always follow the orders in the map file, or to use the legacy C&C behavior (infantry do "hunt"; ground vehicles do "timed hunt"; aircraft follow orders in the map file). |
+| GDI9 Fix | 1.8 | - | If enabled, the CPU will surrender in GDI mission 9 if it has no buildings or units left except for the turrets on the south bank of the river. |
 
 ## Settings Chart
 The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian_Dawn\CFEPatchRedux\CFEPATCHREDUX.INI". The settings file for Red Alert is "My Documents\CnCRemastered\Mods\Red_Alert\CFEPatchRedux\CFEPATCHREDUX_RA.INI". The settings file will be created when you run the mod for the first time.
@@ -58,12 +63,16 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | HARVY_OPTIMIZE_ COMMUNALISM_ DENOMINATOR | Harvester Optimization | both | positive integers | 4 | See above. |
 | HARVY_SELF_REPAIR | Harvester Self-Repair | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | DISABLE_COMMANDO_ AIRSTRIKES | Disable Commando Airstrikes | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
-| COMMANDO_GUARD | Commando / Tanya Guard | TD | 0 or 1 | 0 | 0 = Disable; 1 = Enable |
-| TANYA_GUARD | Commando / Tanya Guard | RA | 0 or 1 | 0 | 0 = Disable; 1 = Enable |
-| SAFE_SABOTAGE | Safe Sabotage | both | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| COMMANDO_GUARD | Commando / Tanya Guard | TD | 0, 1, or 2 | 1 | 0 = Disable; 1 = Enable in MP; 2 = Enable in SP & MP |
+| TANYA_GUARD | Commando / Tanya Guard | RA | 0, 1, or 2 | 1 | 0 = Disable; 1 = Enable in MP; 2 = Enable in SP & MP |
+| SAFE_SABOTAGE | Safe Sabotage | both | 0, 1, or 2 | 1 | 0 = Disable; 1 = Enable in SP; 2 = Enable in SP & MP |
 | INSTANT_CAPTURE | Instant Capture | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | ATTACK_MOVE | Attack-Move | both | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | CHRONOTANK _ATTACK_MOVE | Attack-Move | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable. No effect if ATTACK_MOVE == 0. |
+| Q_MOVE | Q-Move Overhaul | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| QMOVE_LOOPS | Q-Move Overhaul | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| AIR_QMOVE | Q-Move Overhaul | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| AIR_QAML_RECALL | Q-Move Overhaul | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable. No effect if QMOVE_LOOPS == 0 or AIR_QMOVE == 0 or ATTACK_MOVE == 0. |
 | SMARTER_AIRCRAFT | Smarter Aircraft | both | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | SMARTER_SAMS | Smarter SAMs | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | SMARTER_SAM_AMMO | Smarter SAMs | TD | positive integers | 2 | The number of missiles a SAM site can fire before needing to retract underground to reload. The default is 2, which is the same as vanilla TD. No effect if SMARTER_SAMS == 0. |
@@ -73,13 +82,17 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | BETTER_TIB_GROWTH | Better Tiberium/Ore Growth | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | TREE_VISCEROID_ SPAWN_MODE | Better Tiberium/Ore Growth | TD | 0, 1, or 2 | 1 | 0 = Disable; 1 = only spawn visceroids from "frustrated" tiberium trees in MP; 2 = spawn visceroids from "frustrated" tiberium trees in MP or SP. No effect if BETTER_TIB_GROWTH == 0. |
 | TREE_VISCEROID_ SPAWN_OVERRIDE | Better Tiberium/Ore Growth | TD | 0 or 1 | 0 | 0 = Do not spawn visceroids from "frustrated" tiberium trees in MP if the visceroids toggle in the game lobby is disabled; 1 = Ignore the toggle in the game lobby and spawn visceroids regardless. No effect if BETTER_TIB_GROWTH == 0 or TREE_VISCEROID_SPAWN_MODE == 0. |
+| TIB_INDEX_BUGFIX | Tiberium/Ore Index Bugfix | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | BETTER_ORE_GROWTH | Better Tiberium/Ore Growth | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| ORE_TO_GEM_SLOW_FACTOR | Better Tiberium/Ore Growth | RA | positive integers | 8 | Divisor applied to odds of gem promotion to prevent gems from overrunning the map. A value of 1 adds the same amount of money to the map, on average, as a grow/spread event, but tends to turn maps very gem-heavy very quickly. No effect if BETTER_ORE_GROWTH = 0. |
 | TIB_GROWTH_SCALE | Tiberium/Ore Growth Scale | TD | positive integers | 1 | Multiplier applied to tiberium growth rate. The default is 1, which is the same as vanilla TD. (If BETTER_TIB_GROWTH == 0, then TIB_GROWTH_SCALE multiplies with the multiplayer growth scale setting; if BETTER_TIB_GROWTH == 1, then the larger of TIB_GROWTH_SCALE or the multiplayer growth scale setting is used.) |
 | ORE_GROWTH_SCALE | Tiberium/Ore Growth Scale | RA | positive integers | 1 | Multiplier applied to ore growth rate. The default is 1, which is the same as vanilla RA. (If BETTER_ORE_GROWTH == 0, then ORE_GROWTH_SCALE multiplies with the multiplayer growth scale setting; if BETTER_ORE_GROWTH == 1, then the larger of ORE_GROWTH_SCALE or the multiplayer growth scale setting is used.) |
+| ORE_INDEX_BUGFIX | Tiberium/Ore Index Bugfix | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| GEM_OVERLOAD_FIX | Gem Overload Fix | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | TS_VISCEROID_SPAWN | TS-style Visceroid Spawns | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
-| MEANER_VISCEROIDS | Meaner Visceroids | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| MEANER_VISCEROIDS | Meaner Visceroids | TD | 0, 1, 2, or 3 | 3 | 0 = Disable; 1 = Mean; 2 = Meaner; 3 = Very Mean |
 | INACCURACY_BUGFIX | Inaccuracy Bugfix | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
-| VETERANCY | Veterancy | both | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| VETERANCY | Veterancy | both | 0, 1, or 2 | 2 | 0 = Disable; 1 = Enable in MP only; 2 = Enable in SP & MP |
 | OPENRA_WIDE_SUPERS | OpenRA Supers | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | OPENRA_QUICK_SUPERS | OpenRA Supers | RA | 0 or 1 | 0 | 0 = Disable; 1 = Enable |
 | SMARTER_CHRONO | Smarter Chrono | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
@@ -89,6 +102,7 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | CUMULATIVE_ TIMELINE_DAMAGE | Chrono Disaster Overhaul | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | MIG_AMMO_FUDGE | MIG Ammo Fudge | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | NUKE_TANK | Nuke Tank | TD | 0 or 1 | 0 | 0 = Disable; 1 = Enable |
+| GDI9_FIX | GDI9 Fix | TD | 0 or 1 | 0 | 0 = Disable; 1 = Enable |
 | BUILDING_GAP | Configurable Build Distance | TD | integers 1 through 10 | 2 | Maximum allowable distance (in cell units) between adjacent buildings. 1 means no gap allowed. 2 means a gap of one cell is allowed. And so on. The default is 2, which brings RA-like behavior to TD. |
 | BUILDING_GAP_OFFSET | Configurable Build Distance | RA | integers | 0 | This value is added to (or subtracted from) the vanilla allowable distance (in cell units) between adjacent buildings. Some buildings in vanilla RA (e.g., base defenses) have a larger allowable gap than others. For most buildings: -1 means no gap allowed. 0 means a gap of one cell is allowed. 1 means a gap of two cells is allowed And so on. The default is 0, which is the same as vanilla RA. |
 | LONG_BGAP_BUGFIX | Long Building Gap Bugfix | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
