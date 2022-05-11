@@ -41,7 +41,12 @@ The features chart lists the features and describes what they do. The settings c
 | Tiberium/Ore Index Bugfix | 1.8 | 1.8 | Enables fixes for a cluster of vanilla bugs concerning inconsistency over whether tiberium/ore level is 0-indexed or 1-indexed, which manifests as harvesters sometimes scooping but not gaining bails of tiberium/ore and TD almost never using the art assets for the smallest level of tiberium. This bugfix is made optional because it impacts in-game economics. |
 | Gem Overload Fix | - | 1.8 | Enables better behavior when an ore truck harvests a scoop of gems when it doesn't have enough space to hold all 4 resulting bails. Rather than the excess gem bails simply vanishing, the ore truck dumps enough ore back into the cell to make room for the gems. |
 | MP Preplaced Unit Order Mode | 1.8 | - | Controls behavior of preplaced (usually neutral) units on multiplayer maps. Options are to use the Remastered behavior (aircraft follow orders in the map file; everything else does Enter_Idle_Mode(), which results in "guard area" at the only playable AI intelligence level), to always follow the orders in the map file, or to use the legacy C&C behavior (infantry do "hunt"; ground vehicles do "timed hunt"; aircraft follow orders in the map file). The only official map to which this applies is Cactus Valley. |
+| Disable MP Neutral Attacks | 1.8 | - | Controls behavior of neutral houses in multiplayer maps. If enabled, prevents neutral houses from declaring an attack 1 minute into the match, as they otherwise would. The only official map to which this applies is Cactus Valley. |
 | GDI9 Fix | 1.8 | - | If enabled, the CPU will surrender in GDI mission 9 if it has no buildings or units left except for the turrets on the south bank of the river. |
+| Building Death Announcements | 1.8 | - | Implements unfinished building death announcements in TD. (RA already has building death announcements.) Various modes for whether the announcement is generic of faction-based, and who can hear it. |
+| Building Capture Announcements | - | 1.8 | Implements unfinished building capture announcements in RA. (TD already has building capture announcements.) |
+| Smarter Sonar | - | 1.8 | If enabled, the sonar ping superweapon only reveals subs unfriendly to the user. |
+
 
 ## Settings Chart
 The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian_Dawn\CFEPatchRedux\CFEPATCHREDUX.INI". The settings file for Red Alert is "My Documents\CnCRemastered\Mods\Red_Alert\CFEPatchRedux\CFEPATCHREDUX_RA.INI". The settings file will be created when you run the mod for the first time.
@@ -110,9 +115,13 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | WALLS_HAVE_FULL_COST | TS/RA2-style Wall Building | both | 0 or 1 | 0 | 0 = Automatically built wall pieces are free, walls refund for 1/N the normal amount, where N is WALL_BUILD_LENGTH; 1 = You are charged full price for automatically built wall pieces, and walls can be sold for the normal refund. |
 | INVERSE_PREVIEW_MODE | Inverse Wall Placement Preview | both | 0, 1, or 2 | 2 | 0 = disabled; 1 = Display inverse wall placement previews only in LAN multiplayer; 2 = Display inverse wall placement previews only in all game types |
 | ORE_CAPACITY_OFFSET | Configurable Silo/Refinery Capacity | RA | integers | 0 | This amount is added to (or subtracted from) the vanilla silo/refinery storage capacities.  The default is 0, which is the same as vanilla RA. |
-| MP_PREPLACED_UNIT_ORDER_MODE | MP Preplaced Unit Order Mode | TD | 0, 1, or 2 | 1 | 0 = vanilla Remastered behavior; 1 = always honor orders in map file; 2 = vanilla legacy C&C behavior  |
+| MP_PREPLACED_UNIT_ORDER_MODE | MP Preplaced Unit Order Mode | TD | 0, 1, or 2 | 1 | 0 = vanilla Remastered behavior; 1 = always honor orders in map file; 2 = vanilla legacy C&C behavior |
+| DISABLE_MP_NEUTRAL_ATTACKS | Disable MP Neutral Attacks | TD | 0 or 1 | 1 | 0 = Disable (neutral attacks enabled); 1 = Enable (neutral attacks disabled) |
+| BUILDING_DEATH_ANNOUNCE_MODE | Building Death Announcements | TD | 0, 1, 2, 3, or 4 | 1 | 0 = Disable; 1 = Owner notice only; 2 = Generic global notice; 3 = Faction-based global notice in SP and generic global notice in MP; 4 = Faction-based global notice in SP & MP |
+| BUILDING_CAPTURE_ANNOUNCE | Building Capture Announcements | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| SMARTER_SONAR | Smarter Sonar | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | DO_OVERRIDE_ APC_NOREQ | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable (APC never requires Repair Bay) |
-| DO_OVERRIDE_ WFACTORY_HP | TD Balance Patch | TD | 0 or 1 | 0 | 0 = Disable; 1 = Enable |
+| DO_OVERRIDE_ WFACTORY_HP | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | WFACTORY_HP_ OVERRIDE | TD Balance Patch | TD | positive integers | 520 | Override War Factory max HP to this value. No effect if DO_OVERRIDE_WFACTORY_HP == 0. |
 | DO_OVERRIDE_ STEALTHTANK_COST | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | STEALTHTANK_ COST_OVERRIDE | TD Balance Patch | TD | positive integers | 700 | Override Stealth Tank cost to this value. No effect if DO_OVERRIDE_STEALTHTANK_COST == 0. |
