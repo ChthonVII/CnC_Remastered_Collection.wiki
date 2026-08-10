@@ -3,7 +3,8 @@ The features chart lists the features and describes what they do. The settings c
 ## Feature Chart
 | Feature | In TD Mod Since Version | In RA Mod Since Version | Description |
 | --- | :---: | :---: | --- |
-| A* Pathing | 1.3 | 1.4 | Units use the superior A* pathfinding algorithm instead of CnC's default "crash and turn" algorithm. |
+| Version Announce | 1.9 | - | Announce the mod's version number to all human players 5 seconds into each mission/map. |
+| A* Pathing | 1.3 | 1.4 | Units use the superior A* pathfinding algorithm instead of CnC's default "crash and turn" algorithm. (Significant revisions in v1.9.) |
 | Infantry Tiberium Aversion | 1.4 | - | Infantry (except chem soldiers) will avoid walking through tiberium if a reasonable detour is available. Requires A* Pathing to be enabled. |
 | Suspend Building Repairs | 1.3 | 1.4 | Building repairs are suspended, rather than canceled entirely, for insufficient funds. |
 | Rally Points | 1.3 | 1.4 | Rally points can be set for unit-producing buildings and repair bays. Click to set a rally point at a location. Use [Alt]+Click to set a rally point on a unit or building. |
@@ -20,12 +21,18 @@ The features chart lists the features and describes what they do. The settings c
 | Smarter SAMs | 1.5 | - | SAM sites that lose their target while they still have ammo will briefly scan for a new target before retracting underground. The number of missiles a SAM site can fire before needing to retract underground to reload is adjustable in the INI. The delay after every second shot is also adjustable in the INI for balance tweaking the overall firing rate. |
 | Smarter Repair Bay | 1.7 | 1.7 | Collection of repair bay improvements: (1) Ground units can be ordered to queue for repair bay even when the bay is occupied. (2) Fixes and re-enables rally point for repair bays in RA. (3) Vastly improved exit logic: Units will always try to exit the repair bay, unless the unit didn't need repaired or reloaded in the first place and no one else is waiting to use the bay. (This exception gives you a chance to sell full-health units.) Air units will always return to their helipad/airstrip. Ground units will go to the rally point if set, or, failing that, exit into the open cell that requires the least rotation, or, failing that, ask the blocking units to scatter. (The annoying "sit on the repair bay and twitch" behavior should now only occur if the unit is too blocked in for the scatter request to clear the blockage.) |
 | Smarter Mammoths | 1.7 | - | Mammoth Tanks always use missiles against infantry (like they do in RA). |
+| Smarter Harvesters | 1.9 | - |  Harvesters turn around after being stuck for a few seconds; revalidate memorized last harvest cell before setting it as destination; check map for new tiberium once per minute while sleeping. |
+| Smarter Refineries | 1.9 | - |  Refineries will periodically ask friendly units blocking their bay to scatter while they have a harvester inbound. |
+| Gunboat Bugfix | 1.9 | - |  Prevents gunboats from getting fixated on an out-of-range target. |
 | Configurable Build Distance | 1.3 | 1.4 | Controls the maximum allowable gap between buildings, allowing a TD-style no-space, or an RA-style 1-space, or larger gaps if you like. |
 | Tiberium/Ore Growth Scale | 1.3 | 1.4 | Applies a multiplier to tiberium/ore growth rate. |
 | TS/RA2-style Wall Building | 1.3 | 1.4 | Automatically builds wall pieces in the intervening spaces when a wall piece is constructed in line with a nearby piece of the same type. Hold [Ctrl] when placing a wall piece to disable this behavior. It is possible to build walls in a straight line from walls of the same type that you own up to the full wall build length, even if there is no building nearby. Building buildings from walls in TD ("sandbagging") is disallowed whenever the wall build length exceeds the building gap. |
 | Inverse Wall Placement Preview | 1.6 | 1.7 | When wall placement is pending, displays markers on existing wall pieces of the same type indicating how far they can be extended. (This feature is intended to compensate for the fact that it is impossible to adapt the TS-style wall placement preview to LAN multiplayer.) |
 | Configurable Silo/Refinery Capacity | - | 1.4 | Increases (or decreases) the amount of ore silos and refineries can hold. |
 | Better Tiberium/Ore Growth | 1.5 | 1.5 | Replaces the vanilla tiberium/ore grow/spread algorithm with one that maintains (almost) the same default growth rate but is unbiased, more granular, and more randomized. The growth rate is slightly higher than vanilla because failed spreads fall back into grows when possible. For added flavor, in TD tiberium trees that can't spread because they are surrounded by fully grown tiberium have a small chance to spawn a visceroid when they fail a spread attempt, and in RA mine heads and cells of fully grown ore that can't spread because they are surrounded by fully grown ore have a tiny chance to promote to gems (or, in the case of mine heads, promote a neighbor to gems) when they fail a spread attempt. The are additional options to selectively disable visceroids spawning this way. (Also fixes some ore-growth--related bugs in vanilla RA.) (Note: When Better Tiberium/Ore Growth is disabled, the Tiberium/Ore Growth Scale setting is multiplicative with the multiplayer growth scale setting; When Tiberium/Ore Growth is enabled, the larger of the Tiberium/Ore Growth Scale setting or the multiplayer growth scale setting is used.) |
+| Tiberium/Ore Index Bugfix | 1.8 | 1.8 | Enables fixes for a cluster of vanilla bugs concerning inconsistency over whether tiberium/ore level is 0-indexed or 1-indexed, which manifests as harvesters sometimes scooping but not gaining bails of tiberium/ore and TD almost never using the art assets for the smallest level of tiberium. This bugfix is made optional because it impacts in-game economics. |
+| Gem Overload Fix | - | 1.8 | Enables better behavior when an ore truck harvests a scoop of gems when it doesn't have enough space to hold all 4 resulting bails. Rather than the excess gem bails simply vanishing, the ore truck dumps enough ore back into the cell to make room for the gems. |
+| Tiberium Resurgence | 1.9 | - | After several minutes of having trivial or zero tiberium in the 8 adjacent cells, a sporing tiberium tree will unleash a burst of rapid tiberium growth. |
 | TS-style Visceroid Spawns | 1.5 | - | Implements a chance for a visceroid to spawn each time an infantry unit dies from walking through tiberium. (Chance is 5%, plus additional 5% for each other infantry death by tiberium since the last visceroid spawned this way.) |
 | Meaner Visceroids | 1.5 | - | Several buffs that make visceroids more threatening: 50% increased damage; 50% reduced damage taken; 10% increased speed; 6x healing while in tiberium or 2x healing while not in tiberium; better AI; and infantry killed by a visceroid's tiberium spray have a 25% chance to spawn another visceroid. Under the new AI, visceroids wander randomly, attacking whatever they encounter. Usually they stay close to their current position, but they occasionally travel far, and rarely head straight for someone's base. As a reward for defeating them, visceroids spawn tiberium when killed. |
 | Veterancy | 1.6 | 1.7 | Units gain experience from combat and receive small buffs upon attaining certain experience levels. See [here](https://github.com/ChthonVII/CnC_Remastered_Collection/wiki/Veterancy-System) for full details. |
@@ -46,12 +53,18 @@ The features chart lists the features and describes what they do. The settings c
 | Building Death Announcements | 1.8 | - | Implements unfinished building death announcements in TD. (RA already has building death announcements.) Various modes for whether the announcement is generic of faction-based, and who can hear it. |
 | Building Capture Announcements | - | 1.8 | Implements unfinished building capture announcements in RA. (TD already has building capture announcements.) |
 | Smarter Sonar | - | 1.8 | If enabled, the sonar ping superweapon only reveals subs unfriendly to the user. |
-
+| Sell Fix Chance | 1.9 | - | Caps the odds on each tick that the CPU player will sell a building it can't afford to repair at 15/51. (Instead of scaling up infinitely with scenario number.) (Bug doesn't exist in RA.) |
+| Effective Scenario | 1.9 | - | Control the effective scenario number for custom missions, either in their ini file or global default. |
+| Loaner Copters | 1.9 | - |  Support for forcing helicopter reinforcement to CPU players in SP games to be "loaners" that fly off the map when done with their assigned mission(s). (MISSION_RAMPAGE is suggested.) Inspired by MinorAIFixes. Control either in mission ini file or global default. |
+| Burning Tree Fix | 1.9 | - |  Makes it possible to burn down certain types of trees, as originally intended. This fixes issues with flame tanks and flame guys believing they can path through these trees even though they can't. Also causes the tree collapsing animation to play slightly slower. |
+| Nuke Radius Fix | 1.9 | - |  Fixes bugs so that nuke damage scales with proximity to epicenter as originally intended. |
+| Death's Door | 1.9 | - |  In cases where survival is plausible and not balance breaking, fatal damage is reduced to instead leave an object with 1 hp. Based on comment in original code for ObjectClass::Take_Damage() and unused supporting code for RESULT_MAJOR. |
 
 ## Settings Chart
 The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian_Dawn\CFEPatchRedux\CFEPATCHREDUX.INI". The settings file for Red Alert is "My Documents\CnCRemastered\Mods\Red_Alert\CFEPatchRedux\CFEPATCHREDUX_RA.INI". The settings file will be created when you run the mod for the first time.
 | Setting Name | Feature Affected | Which Game? | Legal Values | Default Value | Effect |
 | --- | --- | --- | --- | --- | --------- |
+| VERSION_ANNOUNCE | Version Announce | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | ASTAR_PATHING | A* Pathing | both | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | INFANTRY_TIBERIUM_ AVERSION | Infantry Tiberium Aversion | TD | non-negative integers | 2 | The number of extra cell units infantry will walk to avoid avoid one cell of tiberium. (Set to 0 to disable Infantry Tiberium Aversion.) No effect if ASTAR_PATHING == 0. |
 | OOM_REPAIR | Suspend Building Repairs | both | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
@@ -84,6 +97,9 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | SMARTER_SAM_ BALANCE_DELAY | Smarter SAMs | TD | integers > -45 | 0 | Additional delay (in tick units) after every second shot while the SAM site still has ammo remaining (in addition to vanilla delay of 45 ticks). Intended for balance tweaking the overall firing rate when ammo is increased beyond 2. A value of ~82 or 83 would yield the same delay, on average, as the vanilla reloading process. No effect if SMARTER_SAMS == 0. |
 | SMARTER_REPAIRBAY | Smarter Repair Bay | both | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | SMARTER_MAMMOTHS | Smarter Mammoths | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| SMARTER_HARVESTERS | Smarter Harvesters | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| SMARTER_REFINERIES | Smarter Refinieries | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+
 | BETTER_TIB_GROWTH | Better Tiberium/Ore Growth | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | TREE_VISCEROID_ SPAWN_MODE | Better Tiberium/Ore Growth | TD | 0, 1, or 2 | 1 | 0 = Disable; 1 = only spawn visceroids from "frustrated" tiberium trees in MP; 2 = spawn visceroids from "frustrated" tiberium trees in MP or SP. No effect if BETTER_TIB_GROWTH == 0. |
 | TREE_VISCEROID_ SPAWN_OVERRIDE | Better Tiberium/Ore Growth | TD | 0 or 1 | 0 | 0 = Do not spawn visceroids from "frustrated" tiberium trees in MP if the visceroids toggle in the game lobby is disabled; 1 = Ignore the toggle in the game lobby and spawn visceroids regardless. No effect if BETTER_TIB_GROWTH == 0 or TREE_VISCEROID_SPAWN_MODE == 0. |
@@ -94,6 +110,8 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | ORE_GROWTH_SCALE | Tiberium/Ore Growth Scale | RA | positive integers | 1 | Multiplier applied to ore growth rate. The default is 1, which is the same as vanilla RA. (If BETTER_ORE_GROWTH == 0, then ORE_GROWTH_SCALE multiplies with the multiplayer growth scale setting; if BETTER_ORE_GROWTH == 1, then the larger of ORE_GROWTH_SCALE or the multiplayer growth scale setting is used.) |
 | ORE_INDEX_BUGFIX | Tiberium/Ore Index Bugfix | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | GEM_OVERLOAD_FIX | Gem Overload Fix | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| TIB_RESURGENCE | Tiberium Resurgence | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| TIB_RESURGE_DELAY | Tiberium Resurgence | TD | positive integers | 7200 | Maximum delay for Tiberium resurgence |
 | TS_VISCEROID_SPAWN | TS-style Visceroid Spawns | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | MEANER_VISCEROIDS | Meaner Visceroids | TD | 0, 1, 2, or 3 | 3 | 0 = Disable; 1 = Mean; 2 = Meaner; 3 = Very Mean |
 | INACCURACY_BUGFIX | Inaccuracy Bugfix | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
@@ -111,6 +129,11 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | BUILDING_GAP | Configurable Build Distance | TD | integers 1 through 10 | 2 | Maximum allowable distance (in cell units) between adjacent buildings. 1 means no gap allowed. 2 means a gap of one cell is allowed. And so on. The default is 2, which brings RA-like behavior to TD. |
 | BUILDING_GAP_OFFSET | Configurable Build Distance | RA | integers | 0 | This value is added to (or subtracted from) the vanilla allowable distance (in cell units) between adjacent buildings. Some buildings in vanilla RA (e.g., base defenses) have a larger allowable gap than others. For most buildings: -1 means no gap allowed. 0 means a gap of one cell is allowed. 1 means a gap of two cells is allowed And so on. The default is 0, which is the same as vanilla RA. |
 | LONG_BGAP_BUGFIX | Long Building Gap Bugfix | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| SELL_CHANCE_FIX | Sell chance Fix | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| LOANER_COPTER_DEFAULT | Loaner Copters | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. No effect if  CFELoanerCopter is set in the [Basic] block  of the mission's .ini file. |
+| BURNING_TREE_FIX | Burning Tree Fix | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| NUKE_RADIUS_FIX | Nuke Radius Fix | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| DEATHS_DOOR_FIX | Death's Door | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
 | WALL_BUILD_LENGTH | TS/RA2-style Wall Building | both | integers 1 through 10 | 5 | Set to 1 for vanilla wall building behavior. Set to greater than 1 to enable Tiberian Sun/Red Alert 2 style wall building with max length specified. (As of v1.6 for TD: If set larger than BUILDING_GAP_OFFSET, "sandbagging" (building buildings from walls) is disabled.) |
 | WALLS_HAVE_FULL_COST | TS/RA2-style Wall Building | both | 0 or 1 | 0 | 0 = Automatically built wall pieces are free, walls refund for 1/N the normal amount, where N is WALL_BUILD_LENGTH; 1 = You are charged full price for automatically built wall pieces, and walls can be sold for the normal refund. |
 | INVERSE_PREVIEW_MODE | Inverse Wall Placement Preview | both | 0, 1, or 2 | 2 | 0 = disabled; 1 = Display inverse wall placement previews only in LAN multiplayer; 2 = Display inverse wall placement previews only in all game types |
@@ -120,6 +143,7 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | BUILDING_DEATH_ANNOUNCE_MODE | Building Death Announcements | TD | 0, 1, 2, 3, or 4 | 1 | 0 = Disable; 1 = Owner notice only; 2 = Generic global notice; 3 = Faction-based global notice in SP and generic global notice in MP; 4 = Faction-based global notice in SP & MP |
 | BUILDING_CAPTURE_ANNOUNCE | Building Capture Announcements | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | SMARTER_SONAR | Smarter Sonar | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| CUSTOM_MISSION_DEFAULT_SCENARIO | Effective Scenario | TD | positive integers | 20 | Controls effective scenario level for custom missions. No effect if  CFEScenario is set in the [Basic] block  of the mission's .ini file. |
 | DO_OVERRIDE_ APC_NOREQ | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable (APC never requires Repair Bay) |
 | DO_OVERRIDE_ WFACTORY_HP | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | WFACTORY_HP_ OVERRIDE | TD Balance Patch | TD | positive integers | 520 | Override War Factory max HP to this value. No effect if DO_OVERRIDE_WFACTORY_HP == 0. |
@@ -141,3 +165,11 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | ROCKEYGUY_ COST_OVERRIDE | TD Balance Patch | TD | positive integers | 250 | Override rocket guy cost to this value. No effect if DO_OVERRIDE_ROCKEYGUY_COST == 0. |
 | APPLY_BALANCE_ TO_SINGLE_PLAYER | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | MULTIPLAYER_UNITS_ IN_SINGLE_PLAYER | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+
+## INI Tag Support Chart
+The following tags are supported in mission ini files.
+| Block | Tag | Legal Values | Default Value | Effect |
+| --- | --- | --- | --- | ------ |
+| [Basic] | CFEScenario | Positive integers | Value of CUSTOM_MISSION_DEFAULT_SCENARIO setting | Sets the effective scenario level to use for a custom mission. |
+| [Basic] | CFELoanerCopter | 0 or 1 | Value of LOANER_COPTER_DEFAULT setting | Enables/Disables loaner copter behavior for a custom mission. |
+| [Basic] | CFEDinos | 0 or 1 | 0 | Makes custom mission behave like a dino mission. (Also replaces visceroid spawns in custom MP maps with dino spawns. (Dinos always spawn regardless of lobby setting for visceroid spawns.) If "Meaner Visercoids" is enabled, dinos will enter from the edge of the map when feasible, and will use the meaner visceroid AI.) (Radar placeholder icon cannot be changed via mod.) |
