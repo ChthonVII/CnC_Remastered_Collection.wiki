@@ -8,7 +8,7 @@ The overhauled system is fundamentally the same in both TD and RA, with the foll
 
 Features:
 * Attack-move now works with Q-move. Units will travel to each destination in their navigation queue in turn, while pausing to fight enemies it encounters.
-     * For RA, requires ATTACK_MOVE=1. For TD, requires ATTACK_MOVE=1 and QMOVE_LOOPS=1.
+     * For RA, requires ATTACK_MOVE=1. For TD, requires ATTACK_MOVE=1 and Q_MOVE=1.
      * Hold the [shift] key while issuing a Q-move command to put units into attack-Q-move mode.
      * Issuing another Q-move command without holding [shift] will put the unit into regular Q-move mode.
      * Therefore, whether [shift] was held for the _last_ Q-move command issued to this unit controls whether it's in attack-Q-move or regular Q-move mode.
