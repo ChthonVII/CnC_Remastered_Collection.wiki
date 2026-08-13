@@ -45,8 +45,6 @@ The features chart lists the features and describes what they do. The settings c
 | TD Balance Patch | 1.7 | - | Balance patch based on CnCNet's Community Balance Patch, contains numerous options: (1) Override for APC never requiring repair bay, despite "modern balance" toggle. (2) Override war factory HP. (3) Override stealth tank price. (4) Override arty turn rate. (5) Make MLRS require radar instead of comm center. (6) Override MLRS HP. (7) Make MLRS buildable for GDI only. (8) Override for MCV/conyard sight range. (9) Override rocket guy HP. (10) Override rocket guy cost. (11) Chem guy buff -- makes biolab buildable and moves req there, chance to create visceroid when killing infantry (increases with veterancy), both chem guy and visceroid 90% resistance to chem spray attack). (12) Apply balance settings to SP too. (13) Enable MP units in SP. |
 | Nuke Tank | 1.7 | - | Enables the Nuke Tank from the example mod. (Disabled by default because it is very, very imbalanced.) |
 | Q-Move Overhaul | 1.8 | 1.8 | Significant enhancements to RA's Q-move system, also ported to TD. See [here](https://github.com/ChthonVII/CnC_Remastered_Collection/wiki/Q-Move-Overhaul) for full details. |
-| Tiberium/Ore Index Bugfix | 1.8 | 1.8 | Enables fixes for a cluster of vanilla bugs concerning inconsistency over whether tiberium/ore level is 0-indexed or 1-indexed, which manifests as harvesters sometimes scooping but not gaining bails of tiberium/ore and TD almost never using the art assets for the smallest level of tiberium. This bugfix is made optional because it impacts in-game economics. |
-| Gem Overload Fix | - | 1.8 | Enables better behavior when an ore truck harvests a scoop of gems when it doesn't have enough space to hold all 4 resulting bails. Rather than the excess gem bails simply vanishing, the ore truck dumps enough ore back into the cell to make room for the gems. |
 | MP Preplaced Unit Order Mode | 1.8 | - | Controls behavior of preplaced (usually neutral) units on multiplayer maps. Options are to use the Remastered behavior (aircraft follow orders in the map file; everything else does Enter_Idle_Mode(), which results in "guard area" at the only playable AI intelligence level), to always follow the orders in the map file, or to use the legacy C&C behavior (infantry do "hunt"; ground vehicles do "timed hunt"; aircraft follow orders in the map file). The only official map to which this applies is Cactus Valley. |
 | Disable MP Neutral Attacks | 1.8 | - | Controls behavior of neutral houses in multiplayer maps. If enabled, prevents neutral houses from declaring an attack 1 minute into the match, as they otherwise would. The only official map to which this applies is Cactus Valley. |
 | GDI9 Fix | 1.8 | - | If enabled, the CPU will surrender in GDI mission 9 if it has no buildings or units left except for the turrets on the south bank of the river. |
@@ -59,6 +57,20 @@ The features chart lists the features and describes what they do. The settings c
 | Burning Tree Fix | 1.9 | - |  Makes it possible to burn down certain types of trees, as originally intended. This fixes issues with flame tanks and flame guys believing they can path through these trees even though they can't. Also causes the tree collapsing animation to play slightly slower. |
 | Nuke Radius Fix | 1.9 | - |  Fixes bugs so that nuke damage scales with proximity to epicenter as originally intended. |
 | Death's Door | 1.9 | - |  In cases where survival is plausible and not balance breaking, fatal damage is reduced to instead leave an object with 1 hp. Based on comment in original code for ObjectClass::Take_Damage() and unused supporting code for RESULT_MAJOR. |
+| AI Wall Shooting | 1.9 | - |  CPU-controlled units will shoot non-allied walls blocking them from their target, or because they have nothing better to do. A slimmed down version of AI wall shooting borrowed from john_drak. |
+| Wall Crushing | 1.9 | - |  Heavy units can crush lightweight walls, just like in RA. |
+| Advanced Wall Ownership | 1.9 | - |  Walls segments can flip ownership based on ownership of nearby buildings. |
+| Hunt Fix | 1.9 | - |  Fixes the AI for CPU-controlled units in Mission_Hunt so that, instead of picking a target from any enemy on the map, they prefer in-range enemies, followed by walls blocking them from in-the-area enemies, followed by in-the-area enemies, followed by adjacent walls, finally followed by any enemy on the map. |
+| Forced MCV Engineer Spawn | 1.9 | - |  Forces (non-captured) Con Yard to always spawn 1x engineer when sold. (Fixes missions that depend on getting an engineer this way.) |
+| Split Buildables | 1.9 | - |  Splits helipads and MCVs into GDI and Nod versions. See the Split Buildables wiki page for details. |
+| Build Forbidden SP Capturables | 1.9 | - |  Allows building Adv. Comm, Temple, and Obelisk via captured con yard in single-player. (Disabled by default) |
+| Distance Calculation Fix | 1.9 | - |  Computes distances correctly. (The biggest practical impact is that some units can shoot a little further at some diagonals.) |
+| Shroud Remover | 1.9 | - |  Removes shroud. Intended as a mission design aid. (Disabled by default.) |
+| Dead Building Scatter Fix | 1.9 | - |  Infantry exiting destroyed buildings complete their scatter action before undertaking a mission (e.g., attacking whoever destroyed the building), as originally intended. |
+| Quieter Airstrips | 1.9 | - |  Silence duplicative voice announcements when airstrip produces units. |
+| Search Radius Fix | 1.9 | - |  Fix a trio of vanilla search radius bugs. To avoid breaking missions, does not apply to pre-placed and CPU-controlled units until they acquire a target, are assigned mission_hunt, or are assigned a mission by the player. |
+| JD's Extra Adjustments | 1.9 | - |  Directly copies the "extra adjustments" balance changes from john_drak's PRP. (Disabled by default) |
+| Multiplayer Civilian Sight | 1.9 | - | Give sight radius 1 to the civilian units you can get as crew from silos/refineries/harvesters in multiplayer. (This is multiplayer only because it would likely break single-player missions.) |
 
 ## Settings Chart
 The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian_Dawn\CFEPatchRedux\CFEPATCHREDUX.INI". The settings file for Red Alert is "My Documents\CnCRemastered\Mods\Red_Alert\CFEPatchRedux\CFEPATCHREDUX_RA.INI". The settings file will be created when you run the mod for the first time.
@@ -83,7 +95,7 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | DISABLE_COMMANDO_ AIRSTRIKES | Disable Commando Airstrikes | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | COMMANDO_GUARD | Commando / Tanya Guard | TD | 0, 1, or 2 | 1 | 0 = Disable; 1 = Enable in MP; 2 = Enable in SP & MP |
 | TANYA_GUARD | Commando / Tanya Guard | RA | 0, 1, or 2 | 1 | 0 = Disable; 1 = Enable in MP; 2 = Enable in SP & MP |
-| SAFE_SABOTAGE | Safe Sabotage | both | 0, 1, or 2 | 1 | 0 = Disable; 1 = Enable in SP; 2 = Enable in SP & MP |
+| SAFE_SABOTAGE | Safe Sabotage | both | 0, 1, or 2 | 0 in TD, 1 in RA | 0 = Disable; 1 = Enable in SP; 2 = Enable in SP & MP |
 | INSTANT_CAPTURE | Instant Capture | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | ATTACK_MOVE | Attack-Move | both | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | CHRONOTANK _ATTACK_MOVE | Attack-Move | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable. No effect if ATTACK_MOVE == 0. |
@@ -128,14 +140,24 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | BUILDING_GAP | Configurable Build Distance | TD | integers 1 through 10 | 2 | Maximum allowable distance (in cell units) between adjacent buildings. 1 means no gap allowed. 2 means a gap of one cell is allowed. And so on. The default is 2, which brings RA-like behavior to TD. |
 | BUILDING_GAP_OFFSET | Configurable Build Distance | RA | integers | 0 | This value is added to (or subtracted from) the vanilla allowable distance (in cell units) between adjacent buildings. Some buildings in vanilla RA (e.g., base defenses) have a larger allowable gap than others. For most buildings: -1 means no gap allowed. 0 means a gap of one cell is allowed. 1 means a gap of two cells is allowed And so on. The default is 0, which is the same as vanilla RA. |
 | LONG_BGAP_BUGFIX | Long Building Gap Bugfix | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
-| SELL_CHANCE_FIX | Sell chance Fix | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
-| LOANER_COPTER_DEFAULT | Loaner Copters | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. No effect if  CFELoanerCopter is set in the [Basic] block  of the mission's .ini file. |
-| BURNING_TREE_FIX | Burning Tree Fix | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
-| NUKE_RADIUS_FIX | Nuke Radius Fix | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
-| DEATHS_DOOR_FIX | Death's Door | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
 | WALL_BUILD_LENGTH | TS/RA2-style Wall Building | both | integers 1 through 10 | 5 | Set to 1 for vanilla wall building behavior. Set to greater than 1 to enable Tiberian Sun/Red Alert 2 style wall building with max length specified. (As of v1.6 for TD: If set larger than BUILDING_GAP_OFFSET, "sandbagging" (building buildings from walls) is disabled.) |
 | WALLS_HAVE_FULL_COST | TS/RA2-style Wall Building | both | 0 or 1 | 0 | 0 = Automatically built wall pieces are free, walls refund for 1/N the normal amount, where N is WALL_BUILD_LENGTH; 1 = You are charged full price for automatically built wall pieces, and walls can be sold for the normal refund. |
 | INVERSE_PREVIEW_MODE | Inverse Wall Placement Preview | both | 0, 1, or 2 | 2 | 0 = disabled; 1 = Display inverse wall placement previews only in LAN multiplayer; 2 = Display inverse wall placement previews only in all game types |
+| BURNING_TREE_FIX | Burning Tree Fix | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| NUKE_RADIUS_FIX | Nuke Radius Fix | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| DEATHS_DOOR_FIX | Death's Door | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| SELL_CHANCE_FIX | Sell chance Fix | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| LOANER_COPTER_DEFAULT | Loaner Copters | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. No effect if  CFELoanerCopter is set in the [Basic] block  of the mission's .ini file. |
+| AI_VS_WALLS | AI Wall Shooting | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| WALL_CRUSH | Wall Crushing | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| ADV_WALL_OWN | Advanced Wall Ownership | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| HUNT_FIX | Hunt Fix | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| MCV_ALWAYS_SPAWN_ENGINEER | Forced MCV Engineer Spawn | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| SPLIT_DUAL_CAPTURABLES | Spit Buildables | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| BUILD_FORBIDDEN_SP_CAPTURABLES | Build Forbidden SP Capturables | TD | 0 or 1 | 0 | 0 = Disable; 1 = Enable. |
+| DISTANCE_CALC_FIX | Distance Calculation Fix | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
+| SHROUD_REMOVER | Shroud Remover | TD | 0 or 1 | 0 | 0 = Disable; 1 = Enable. |
+| DEAD_BUILDING_SCATTER_FIX | Dead Building Scatter Fix | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable. |
 | ORE_CAPACITY_OFFSET | Configurable Silo/Refinery Capacity | RA | integers | 0 | This amount is added to (or subtracted from) the vanilla silo/refinery storage capacities.  The default is 0, which is the same as vanilla RA. |
 | MP_PREPLACED_UNIT_ORDER_MODE | MP Preplaced Unit Order Mode | TD | 0, 1, or 2 | 1 | 0 = vanilla Remastered behavior; 1 = always honor orders in map file; 2 = vanilla legacy C&C behavior |
 | DISABLE_MP_NEUTRAL_ATTACKS | Disable MP Neutral Attacks | TD | 0 or 1 | 1 | 0 = Disable (neutral attacks enabled); 1 = Enable (neutral attacks disabled) |
@@ -143,6 +165,8 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | BUILDING_CAPTURE_ANNOUNCE | Building Capture Announcements | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | SMARTER_SONAR | Smarter Sonar | RA | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | CUSTOM_MISSION_DEFAULT_SCENARIO | Effective Scenario | TD | positive integers | 20 | Controls effective scenario level for custom missions. No effect if  CFEScenario is set in the [Basic] block  of the mission's .ini file. |
+| QUIETER_AIRSTRIPS | Quieter Airstrips | TD | 0, 1, 2, or 3 | 2 | 0=vanilla (announce "unit ready" & "reinf. arrived"); 1="unit ready" only; 2="reinf. arrived" only; 3="unit ready" only, but when cargo plane lands |
+| SEARCH_RANGE_FIX | Search Radius Fix | TD | 0, 1, or 2 | 2 | 0=off; 1=only fix THREAT_RANGE; 2=fix THREAT_RANGE and THREAT_AREA |
 | DO_OVERRIDE_ APC_NOREQ | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable (APC never requires Repair Bay) |
 | DO_OVERRIDE_ WFACTORY_HP | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | WFACTORY_HP_ OVERRIDE | TD Balance Patch | TD | positive integers | 520 | Override War Factory max HP to this value. No effect if DO_OVERRIDE_WFACTORY_HP == 0. |
@@ -162,8 +186,12 @@ The settings file for Tiberian Down is "My Documents\CnCRemastered\Mods\Tiberian
 | ROCKEYGUY_ HP_OVERRIDE | TD Balance Patch | TD | positive integers | 35 | Override rocket guy max HP to this value. No effect if DO_OVERRIDE_ROCKEYGUY_HP == 0. |
 | DO_OVERRIDE_ ROCKEYGUY_COST | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | ROCKEYGUY_ COST_OVERRIDE | TD Balance Patch | TD | positive integers | 250 | Override rocket guy cost to this value. No effect if DO_OVERRIDE_ROCKEYGUY_COST == 0. |
+| DO_OVERRIDE_MINIGUNNER_RANGE | TD Balance Patch | TD | 0 or 1 | 0 | 0 = Disable; 1 = Enable |
+| MINIGUNNER_RANGE_OVERRIDE | TD Balance Patch | TD | positive integers | 768 | Override minigunner range. No effect if DO_OVERRIDE_MINIGUNNER_RANGE == 0. |
 | APPLY_BALANCE_ TO_SINGLE_PLAYER | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 | MULTIPLAYER_UNITS_ IN_SINGLE_PLAYER | TD Balance Patch | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
+| JD_EXTRA_ADJUSTMENTS | JD's Extra Adjustments | TD | 0 or 1 | 0 | 0 = Disable; 1 = Enable |
+| MP_CIV_SIGHT | Multiplayer Civilian Sight | TD | 0 or 1 | 1 | 0 = Disable; 1 = Enable |
 
 ## INI Tag Support Chart
 The following tags are supported in mission ini files.
