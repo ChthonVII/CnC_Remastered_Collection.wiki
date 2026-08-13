@@ -86,8 +86,8 @@ Each type of unit or defensive structure also receives a special veterancy bonus
 * Turret -- becomes a "two shooter" (fires two shots in rapid succession)
 * Obelisk -- range increased by +1 cell
 * SAM Site -- becomes a "quad shooter" (actually, fires 2x the number of shots configured in the "Smarter SAMs" feature in volleys of four.)
-* Advanced Communications Center -- 10% faster recharge rate per rank. (Based on most veteran building, if more than one.) (Does not apply to CPU-controlled buildings in single-player.)
-* Temple of Nod -- 10% faster recharge rate per rank. (Based on most veteran building, if more than one.) (Does not apply to CPU-controlled buildings in single-player.)
+* Advanced Communications Center -- 10% faster recharge rate per rank. Does not deal increased damage. (Based on most veteran building, if more than one.) (Does not apply to CPU-controlled buildings in single-player.)
+* Temple of Nod -- 10% faster recharge rate per rank. Does not deal increased damage. (Based on most veteran building, if more than one.) (Does not apply to CPU-controlled buildings in single-player.)
 
 
 ## Special Bonuses in RA
