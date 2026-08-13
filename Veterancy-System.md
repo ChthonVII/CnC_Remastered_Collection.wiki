@@ -6,7 +6,7 @@ Since the veterancy system has too many details to fit compactly into the readme
 3. XP points need to be awarded equitably. The "final blow gets all the XP" system from TibSun, etc. had a lot of awkward consequences that ranged from annoying to borderline exploits.
 
 # XP Gain and Ranks
-Units and defensive structures gain XP whenever they damage an enemy by shooting at them, squishing them, bombing them with C4, or killing them by killing the transport unit containing them. The amount of XP gained is equal to the damaged enemy's cost multiplied by the percentage of its max HP that it lost. (Exceptions: Since fighting a visceroid is supposed to be a harrowing experience, they award XP as if they had a cost of 5000. Similarly, there is a 50% XP bonus while under the effects of a Chronosphere or Iron Curtain.) A unit or defensive structure is promoted to rank 1 upon attaining XP equal to its cost, to rank 2 upon attaining XP equal to to 3x its cost, and to rank 3 upon attaining XP equal to 6x its cost.
+Units and defensive structures gain XP whenever they damage an enemy by shooting at them, squishing them, bombing them with C4, or killing them by killing the transport unit containing them. The amount of XP gained is equal to the damaged enemy's cost multiplied by the percentage of its max HP that it lost. (Exceptions: Since fighting a visceroid is supposed to be a harrowing experience, they award XP as if they had a cost of 5000. Similarly, there is a 50% XP bonus while under the effects of a Chronosphere or Iron Curtain.) In TD, Harvesters gain XP for harvesting equal to 1/5 the amount harvested. A unit or defensive structure is promoted to rank 1 upon attaining XP equal to its cost, to rank 2 upon attaining XP equal to to 3x its cost, and to rank 3 upon attaining XP equal to 6x its cost.
 
 # General Bonuses
 The following bonuses are common to all units and defensive structures, unless otherwise specified.
@@ -41,7 +41,7 @@ Each type of unit or defensive structure also receives a special veterancy bonus
      * death explosion damage reduced by 30% per rank, up to a total of 90%.
      * If DO_CHEM_GUY_BUFF==1, then chance to spawn visceroids from slain infantry of 10% plus 5% per rank. 
 * Engineer -- no bonus (Engineers can't deal damage.)
-* Commando -- gains stealth
+* Commando -- gains stealth while stationary
 
 ### Special Bonuses for Ground Vehicles (TD)
 * Mammoth Tank -- becomes a "quad shooter" (fires two volleys of two shots each in rapid succession)
@@ -86,6 +86,8 @@ Each type of unit or defensive structure also receives a special veterancy bonus
 * Turret -- becomes a "two shooter" (fires two shots in rapid succession)
 * Obelisk -- range increased by +1 cell
 * SAM Site -- becomes a "quad shooter" (actually, fires 2x the number of shots configured in the "Smarter SAMs" feature in volleys of four.)
+* Advanced Communications Center -- 10% faster recharge rate per rank. (Based on most veteran building, if more than one.) (Does not apply to CPU-controlled buildings in single-player.)
+* Temple of Nod -- 10% faster recharge rate per rank. (Based on most veteran building, if more than one.) (Does not apply to CPU-controlled buildings in single-player.)
 
 
 ## Special Bonuses in RA
